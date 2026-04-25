@@ -1,6 +1,7 @@
 const express = require('express');
 const cors = require('cors');
 const { MongoClient, ServerApiVersion, ObjectId } = require('mongodb');
+require('dotenv').config()
 
 const app = express();
 const port = process.env.PORT || 3000;
@@ -8,8 +9,8 @@ const port = process.env.PORT || 3000;
 app.use(cors());
 app.use(express.json());
 
-const uri = "mongodb+srv://test_abdur:9It2vwlnWCxcPMJQ@abdurrahman.bubfy9b.mongodb.net/?appName=AbdurRahman";
-
+const uri = `mongodb+srv://${process.env.M_USERNAME}:${process.env.M_PASSWORD}@abdurrahman.bubfy9b.mongodb.net/?appName=AbdurRahman`;
+console.log(uri);
 const client = new MongoClient(uri, {
   serverApi: {
     version: ServerApiVersion.v1,
