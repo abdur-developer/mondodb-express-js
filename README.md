@@ -98,3 +98,55 @@ function App() {
 export default App
 
 ```
+
+#import
+```js
+app.get("/import", async (req, res) => {
+  try {
+
+      const collection_category = db.collection("model_cat");
+      // External API
+      // const response = await axios.get(
+      //     "http://localhost/job_exam_app/v20/api/category.php"
+      // );
+
+      const response = await axios.get(
+          "http://localhost/job_exam_app/v20/slider.json"
+      );
+
+      let data = response.data;
+
+      // data = await Promise.all(
+      //     data.map(async (user) => {
+      //         const result = await collection_category.findOne({
+      //             slag: user.category_id
+      //         });
+
+      //         if (result) {
+      //             user.category_id = result._id;
+      //         }
+
+      //         return user;
+      //     })
+      // );
+
+
+      const collection = db.collection("slider");
+      // const result = await User.insertMany(users);
+      // const result = await collection.insertMany(data);
+
+      // res.json(result);
+      res.json(data);
+
+  } catch (error) {
+
+      console.error(error);
+
+      res.status(500).json({
+          success: false,
+          message: "Import failed",
+          error: error.message
+      });
+  }
+});
+```
